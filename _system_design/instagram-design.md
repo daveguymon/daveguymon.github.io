@@ -4,13 +4,11 @@ title: "Instagram Design"
 permalink: /system-design/instagram/
 ---
 
-## System Design Review: Instagram
-
 **Outcome:** A photo-sharing platform that allows users to upload images and discover recent content from the people they follow.
 
 **Why it matters:** This design must support large-scale media delivery, rapid feed generation, and durable storage while maintaining a strong user experience under heavy load.
 
-### 1) Problem & Requirements
+## 1) Problem & Requirements
 
 **Functional requirements**
 - Users can upload and view photos.
@@ -31,7 +29,7 @@ permalink: /system-design/instagram/
 - User tagging in images
 - Recommendations for who to follow
 
-### 2) Approach Overview
+## 2) Approach Overview
 
 **High-level architecture**
 
@@ -50,7 +48,7 @@ permalink: /system-design/instagram/
 **Design choice**
 - Use object storage for raw image bytes and a relational database for metadata to improve scalability and latency.
 
-### 3) Data Model & Storage
+## 3) Data Model & Storage
 
 **API**
 
@@ -91,7 +89,7 @@ generateFeed(userId, created_at)
 **Consistency strategy**
 - Eventual consistency using semi-synchronous replication
 
-### 4) Request Flow
+## 4) Request Flow
 
 **Sequence**
 1. An authenticated user uploads an image and title.
@@ -117,7 +115,7 @@ generateFeed(userId, created_at)
 - Dead-letter queues for poison inputs
 - Replication and backups for services and databases
 
-### 5) Scalability & Reliability
+## 5) Scalability & Reliability
 
 **Scaling plan**
 - Cloud-based object storage for images scales efficiently.
@@ -130,7 +128,7 @@ generateFeed(userId, created_at)
 3. Photo view availability: 99.99% availability for retrieving and displaying photos over a rolling 28-day window, including CDN and object storage.
 4. Data durability: 99.9999% (six nines) durability of uploaded photos over one year; no user-uploaded photo should be lost due to system failure.
 
-### 6) Key Tradeoffs
+## 6) Key Tradeoffs
 
 - **Decision:** Polyglot persistence for storing image data
   - **Why:** Object storage is better suited for image bytes, while relational storage is appropriate for structured metadata.
@@ -144,7 +142,7 @@ generateFeed(userId, created_at)
   - **Why:** Users want to share and view photos in near real time.
   - **Impact:** Caching content closer to users reduces request distance and latency.
 
-### 7) Validation
+## 7) Validation
 
 **Back-of-the-envelope math**
 - Total users: 500 million
@@ -165,7 +163,7 @@ generateFeed(userId, created_at)
 - Users must authenticate to use the system.
 - Some accounts may become hot spots and generate significantly more follows than average users.
 
-### 8) What I’d Improve Next
+## 8) What I’d Improve Next
 
 **Next iteration**
 - Image deletion

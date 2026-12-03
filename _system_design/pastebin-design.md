@@ -4,13 +4,11 @@ title: "Pastebin Design"
 permalink: /system-design/pastebin/
 ---
 
-## System Design Review: Pastebin
-
 **Outcome:** A simple paste-sharing service that lets users store text online and retrieve it through a unique URL.
 
 **Why it matters:** The design must balance durability and availability while keeping read latency low for a highly access-heavy workload.
 
-### 1) Problem & Requirements
+## 1) Problem & Requirements
 
 **Functional requirements**
 - Users can upload or “paste” content and receive a unique URL to access it.
@@ -28,7 +26,7 @@ permalink: /system-design/pastebin/
 - Analytics
 - Public API
 
-### 2) Approach Overview
+## 2) Approach Overview
 
 **High-level architecture**
 
@@ -43,7 +41,7 @@ permalink: /system-design/pastebin/
 **Design choice**
 - Use heterogeneous storage: a relational database for structured user account data and a NoSQL document store for pastes and low-latency reads.
 
-### 3) Data Model & Storage
+## 3) Data Model & Storage
 
 **Entities and relationships**
 - User accounts stored in SQL
@@ -70,7 +68,7 @@ getPaste(pasteId)
 **Consistency strategy**
 - Read-your-writes consistency through synchronous replication
 
-### 4) Request Flow
+## 4) Request Flow
 
 **Sequence**
 1. A user authenticates to access pastes.
@@ -93,7 +91,7 @@ getPaste(pasteId)
 - A uniqueness constraint in the primary database triggers retries in the key generation service
 - Active-passive redundancy
 
-### 5) Scalability & Reliability
+## 5) Scalability & Reliability
 
 **Scaling plan**
 - Horizontal scaling of NoSQL databases via consistent hashing
@@ -112,7 +110,7 @@ getPaste(pasteId)
   - CDN cache hit ratio
   - Custom URL uniqueness constraint violations
 
-### 6) Key Tradeoffs
+## 6) Key Tradeoffs
 
 - **Decision:** Polyglot persistence
   - **Why:** User data has a predictable schema, while pastes require low-latency reads at scale.
@@ -126,7 +124,7 @@ getPaste(pasteId)
   - **Why:** Since pastes require expiration values, database hygiene can be handled on a predictable schedule during quieter traffic periods.
   - **Impact:** This avoids unnecessary storage bloat and reduces long-term cost.
 
-### 7) Validation
+## 7) Validation
 
 **Back-of-the-envelope math**
 - Read-to-write ratio: 8:1
@@ -140,7 +138,7 @@ getPaste(pasteId)
 - Every read downloads the full 512 KB.
 - The default paste expiration value is used.
 
-### 8) What I’d Improve Next
+## 8) What I’d Improve Next
 
 **Next iteration**
 - Public/private paste exposure

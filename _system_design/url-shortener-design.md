@@ -4,13 +4,11 @@ title: "URL Shortener Design"
 permalink: /system-design/url-shortener/
 ---
 
-## System Design Review: URL Shortener
-
 **Outcome:** A URL-shortening service that creates compact aliases for long links and redirects users to the original destination.
 
 **Why it matters:** The system must stay highly available and extremely fast for redirect traffic while preserving data integrity for newly created links.
 
-### 1) Problem & Requirements
+## 1) Problem & Requirements
 
 **Functional requirements**
 - Given a long URL, the service returns a short link.
@@ -26,7 +24,7 @@ permalink: /system-design/url-shortener/
 - User accounts
 - Malware scanning of destinations
 
-### 2) Approach Overview
+## 2) Approach Overview
 
 **High-level architecture**
 
@@ -41,7 +39,7 @@ permalink: /system-design/url-shortener/
 **Design choice**
 - Use Command Query Responsibility Segregation (CQRS) to lower latency in a read-heavy system.
 
-### 3) Data Model & Storage
+## 3) Data Model & Storage
 
 **API**
 
@@ -65,7 +63,7 @@ getRedirect(short_code)
 **Consistency strategy**
 - Read-your-writes consistency through synchronous replication
 
-### 4) Request Flow
+## 4) Request Flow
 
 **Sequence**
 1. A user submits a long URL.
@@ -85,7 +83,7 @@ getRedirect(short_code)
 **Failure handling**
 - A uniqueness constraint in the primary database triggers retries in the key generation service.
 
-### 5) Scalability & Reliability
+## 5) Scalability & Reliability
 
 **Scaling plan**
 - Horizontal scaling of the database via sharding with consistent hashing of the short code
@@ -96,7 +94,7 @@ getRedirect(short_code)
 - Redirect availability: 99.95%
 - Redirect p99 latency: ≤ 50 ms
 
-### 6) Key Tradeoffs
+## 6) Key Tradeoffs
 
 - **Decision:** Command Query Responsibility Segregation pattern
   - **Why:** The system is expected to have a 100:1 read-to-write ratio.
@@ -110,7 +108,7 @@ getRedirect(short_code)
   - **Why:** This alleviates database load.
   - **Impact:** Cache-miss resolution is handled by the in-memory key-value store rather than the redirection service.
 
-### 7) Validation
+## 7) Validation
 
 **Back-of-the-envelope math**
 - Read-to-write ratio: 100:1
@@ -124,7 +122,7 @@ getRedirect(short_code)
 - Usage patterns remain steady with no major surge periods
 - The product is medium-sized compared with industry peers
 
-### 8) What I’d Improve Next
+## 8) What I’d Improve Next
 
 **Next iteration**
 - Rate limiting

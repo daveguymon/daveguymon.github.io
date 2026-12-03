@@ -1,95 +1,69 @@
 ---
 layout: default
-title: Resume
-permalink: /
+title: Résumé
+description: Engineering management, software delivery, and AI-assisted development experience.
+permalink: /resume/
 ---
 
-## **Dave Guymon**
+<p class="eyebrow">Résumé / Engineering leadership</p>
 
-delivertodave@duck.com | linkedin.com/in/daveguymon | daveguymon.github.io | (801) 995-0359
+# Dave Guymon
 
-***
+<p class="resume-meta">Software Engineering Manager · Saratoga Springs, Utah · <a href="mailto:{{ site.email }}">Email</a> · <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a> · <a href="https://github.com/{{ site.github_username }}">GitHub</a></p>
 
-## **Professional Summary**
+Software engineering manager with four years of people management and nine years across SaaS engineering, backend development, and QA. Led teams of five to eleven engineers and QA specialists, shipped production AI products, and set standards for AI-assisted development.
 
-Engineering Manager with 8+ years building technical credibility across QA, full-stack development, and team leadership. Proven track record scaling high-performing remote teams while systematically improving engineering velocity and processes. At Reputation, led process improvements that enabled the delivery of 5 AI-powered products. Skilled in system design, spec-driven development, and mentoring engineers through complex technical challenges. Passionate about bridging engineering rigor with business impact.
+## Experience
 
-***
+### Reputation · Engineering Manager {#reputation}
 
-## Technical Skills
+**May 2025 to November 2026 · Remote**
 
-**Languages & Frameworks:** JavaScript, Ruby on Rails, Elixir — code review, debugging, and small feature development; experienced mentoring engineers on code quality and architectural patterns
+- Improved feature delivery speed by 20% with spec-driven development, automated testing, and CI/CD in GitHub Actions.
+- Oversaw architecture and delivery of five production AI-powered products in 12 months. Set governance and code-review standards for agentic development.
+- Coached Node.js engineers to write agent instructions and reusable skills that followed team style and improved commit messages and pull request descriptions.
+- Assessed an inherited team of eleven and successfully advocated for two promotions, including one to principal engineer.
 
-**System Design & Architecture:** High-level architecture design, microservices, distributed systems, event-driven architecture, caching strategies, database design and trade-offs, API design
+### SmartRent · Engineering Manager {#smartrent}
 
-**Development Methodologies:** Spec-Driven Development (GitHub Spec Kit), technical documentation, code review leadership, continuous improvement practices
+**January 2024 to May 2025 · Remote**
 
-**Other:** API testing (Postman), quality assurance strategy, cross-functional technical collaboration, Agile/Scrum
+- Led up to nine distributed Elixir engineers through structured mentorship, pair programming, and clear career ladders. Eight advanced to higher-level roles.
+- Created and led a weekly emotional intelligence and career-skills series for a year, helping engineers work through conflict and participate in planning and delivery.
 
-***
+### MX · Engineering Manager
 
-## **Core Skills**
+**December 2022 to January 2024 · Lehi, Utah**
 
-**Leadership & Team Development**
+- Led a ten-person Ruby on Rails team across three product initiatives and improved velocity by 10% quarter over quarter while keeping milestones on time.
+- Turned team eNPS from negative to positive in six months and successfully advocated for three promotions to senior engineer.
 
-- Hiring and mentorship of remote engineering teams
-- Performance management and career development coaching
-- Building cultures of ownership, accountability, and continuous improvement
+### MX · Backend Engineer
 
-**Communication & Collaboration**
+**December 2019 to December 2022 · Lehi, Utah**
 
-- Cross-functional partnership with product, design, and executive stakeholders
-- Technical translation between engineering and non-technical audiences
-- Clear documentation and specification writing
+- Built a Rails 7 application and migrated internal data-analysis tools using RPC, Protocol Buffers, and PostgreSQL. Coached five QA engineers and data analysts who went on to ship code.
 
-**Operations & Delivery**
+### MX · Lead QA Engineer
 
-- Engineering roadmap planning aligned with business objectives
-- Process optimization for velocity (CI/CD, code review workflows, testing automation)
-- Balancing technical debt with feature delivery
+**October 2017 to December 2019 · Lehi, Utah**
 
-***
+- Designed API test automation across microservices, reaching 100% Postman coverage of core REST endpoints and cutting production escape defects by 35%.
 
-## **Professional Experience**
+### Idaho Schools · Educator and Instructional Technology Coach
 
-**Reputation — Senior Engineering Manager** | May 2025 – Present | Remote
+**2010 to 2017 · Idaho**
 
-- **Shipped 5 AI-powered products in 12 months** by implementing continuous improvement practices (streamlined code review, testing automation, spec-driven development), driving 40%+ acceleration in feature delivery and establishing governance frameworks for responsible agentic AI.
-- **Built AI engineering capability** through mentorship, architectural guidance, and hands-on code reviews in Node.js.
+- Led a 1:1 laptop initiative across 25 schools serving over 13,000 students. Built training and coached teachers to sustain adoption.
 
-**SmartRent — Senior Engineering Manager** | January 2024 – May 2025 | Remote
+## Technical skills
 
-- **Transformed team culture in 12 months** from disengaged to high-trust by introducing psychological safety frameworks and structured remote rituals (weekly socials, real-time recognition). Result: 89% promotion rate (8/9 team members) and 40%+ increase in remote pair programming post on-site.
-- **Scaled engineering capability** across 9 distributed Elixir engineers through architectural guidance, structured mentorship, and career growth coaching.
+- **AI-assisted engineering:** OpenAI Codex and GitHub Copilot for personal projects, agent instructions and reusable skills, and familiarity with the DORA AI Capabilities Model.
+- **Software design:** JavaScript, Node.js, Ruby on Rails, Elixir, SQL, PostgreSQL, Redis, REST APIs, microservices, and event-driven systems.
+- **Delivery and quality:** GitHub Actions, CI/CD, spec-driven development (GitHub Spec Kit), release reliability, automated testing, and Postman.
 
-**MX — Software Engineer Lead/Manager** | December 2019 – January 2024 | Lehi, UT (Hybrid)
+## Education and certifications
 
-- **Led Agile transformation across 10-person Ruby on Rails team** spanning 3 major product initiatives, establishing ceremonies, retrospectives, and continuous improvement practices that increased team productivity and deployment frequency.
-- **Transformed team engagement:** Moved eNPS from negative to positive within 6 months by implementing structured 1:1 mentorship, open communication frameworks, and people-first leadership practices.
-- **Coached technical leads and Scrum Masters to drive sustained 10% QoQ sprint velocity improvement** while maintaining on-time, on-budget delivery across all product milestones.
-
-**MX — Quality Assurance Engineer***&#32;| October 2017 – December 2019*
-
-- **Designed and executed comprehensive test strategies** for web applications and REST APIs across microservices; achieved 100% API endpoint test coverage using Postman test suites with comprehensive assertions (expected return values, HTTP statuses, error handling), reducing bug escape rates.
-
-**Idaho Department of Ed — Educator & Instructional Technology Coach** | Aug 2010 – Jul 2017 (Idaho)
-
-- **Spearheaded 1:1 laptop initiative** providing digital access to 13,000+ students across 25 schools, designing and delivering comprehensive teacher training, student enablement programs, and program operations to ensure adoption and sustained usage.
-- **Designed and adapted individualized learning plans** using student performance data and assessment results to drive measurable achievement gains; coached teachers on evidence-based instructional strategies and technology integration.
-
-***
-
-## **Education & Certifications**
-
-**Master of Arts, Education Technology** — Boise State University | June 2015
-
-**Bachelor of Science, Elementary Education** — Brigham Young University–Idaho | June 2010
-
-**Certifications:**
-
-- **Google Project Management Certificate** (Coursera) | March 2024
-- **Certified Scrum Master (CSM)**, Scrum Alliance | June 2023
-
-**Professional Development:**
-
-- **Web Development Certificate**, DevMountain | September 2017
+- MA, Educational Technology · Boise State University
+- BS, Elementary Education · Brigham Young University–Idaho
+- Certified ScrumMaster (Scrum Alliance), Google Project Management Certificate (Coursera), and Web Development Certificate (DevMountain)

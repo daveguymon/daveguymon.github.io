@@ -1,73 +1,52 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-{% seo %}
-    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-    <link rel="stylesheet" href="{{ "/assets/css/custom.css" | relative_url }}">
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <![endif]-->
-    {% include head-custom.html %}
-  </head>
-  <body>
-    <div class="wrapper">
-      <header>
-        <h1><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
-
-        {% if site.logo %}
-          <img src="{{site.logo | relative_url}}" alt="Logo" />
-        {% endif %}
-
-        <p>{{ site.description | default: site.github.project_tagline }}</p>
-
-        <p class="view"><a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener">Connect On LinkedIn</a></p>
-        <p class="view"><a href="mailto:{{ site.email }}">Email {{ site.email }}</a></p>
-        <p class="view"><a href="{{ site.github.owner_url }}">View My GitHub Profile</a></p>
-
-        {% if site.system_design and site.system_design != empty %}
-        <nav class="collection-nav">
-          <p class="view">System Design Pages</p>
-          <ul>
-            {% for doc in site.system_design %}
-            <li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>
-            {% endfor %}
-          </ul>
-        </nav>
-        {% endif %}
-
-        <nav class="collection-nav">
-          <p class="view">SPEC-DRIVEN DEVELOPMENT</p>
-          <ul>
-            <li>
-              <strong>Shortlinkinator</strong><br>
-              <a href="https://github.com/daveguymon/spec-driven-link-shortener" target="_blank" rel="noopener">GitHub Repo</a>
-              &nbsp;|&nbsp;
-              <a href="https://www.shortlinkinator.com" target="_blank" rel="noopener">Deployed App</a>
-            </li>
-          </ul>
-        </nav>
-
-        {% if site.show_downloads %}
-        <ul class="downloads">
-          <li><a href="{{ site.github.zip_url }}">Download <strong>ZIP File</strong></a></li>
-          <li><a href="{{ site.github.tar_url }}">Download <strong>TAR Ball</strong></a></li>
-          <li><a href="{{ site.github.repository_url }}">View On <strong>GitHub</strong></a></li>
-        </ul>
-        {% endif %}
-      </header>
-      <section>
-
-      {{ content }}
-
-      </section>
-      <footer>
-
-      </footer>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  {% seo %}
+  <link rel="icon" href="{{ '/assets/img/dg-mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% assign home = '/' | relative_url %}
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ home }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
+        <span class="mark" aria-hidden="true">DG</span><span>Dave Guymon</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="{{ home }}#work">Work</a>
+        <a href="{{ home }}#design">System design</a>
+        <a href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>Résumé</a>
+        <a class="nav-contact" href="{{ home }}#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+      </nav>
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-  </body>
+  </header>
+  <main id="main" tabindex="-1" {% unless page.layout == 'home' %}class="shell article-shell"{% endunless %}>
+    {% if page.url contains '/system-design/' %}
+      <nav class="backlink" aria-label="Breadcrumb"><a href="{{ home }}#design"><span class="arrow arrow-left" aria-hidden="true"></span> All system design studies</a></nav>
+      <article class="prose">
+        <p class="eyebrow">Architecture study</p>
+        <h1>{{ page.title | escape }}</h1>
+        {{ content }}
+      </article>
+    {% elsif page.layout == 'home' %}
+      {{ content }}
+    {% else %}
+      <article class="prose">{{ content }}</article>
+    {% endif %}
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dave Guymon <span class="footer-divider" aria-hidden="true">/</span> Engineering leadership</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+        <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
