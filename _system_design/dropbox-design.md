@@ -4,13 +4,11 @@ title: "Dropbox Design"
 permalink: /system-design/dropbox/
 ---
 
-## System Design Review: Dropbox
-
 **Outcome:** A cloud file storage system that allows users to upload, sync, and download files/photos from any device.
 
 **Why it matters:** The system must have anywhere/anytime data availability with 100% data reliability and durability so users never have to worry about accessing their files or running out of storage space.
 
-### 1) Problem & Requirements
+## 1) Problem & Requirements
 
 **Functional requirements**
 - Users should be able to upload and download their files/photos from any device.
@@ -25,7 +23,7 @@ permalink: /system-design/dropbox/
 **Out of scope**
 - Multiple contributors in real-time
 
-### 2) Approach Overview
+## 2) Approach Overview
 
 **High-level architecture**
 
@@ -46,7 +44,7 @@ permalink: /system-design/dropbox/
 **Design choice**
 - Use block storage with data segmentation and assembly for management of diff-based blobs while utilizing a SQL-based metadata solution for mapping blocks to files along with versioning
 
-### 3) Data Model & Storage
+## 3) Data Model & Storage
 
 **API**
 
@@ -93,7 +91,7 @@ updateFile(fileData, fileId, userId)
 **Consistency strategy**
 - Eventual consistency using semi-synchronous replication
 
-### 4) Request Flow
+## 4) Request Flow
 
 **Sequence**
 - Client authenticates and sends upload request through the API Gateway / App UI to the Upload Service.
@@ -122,7 +120,7 @@ updateFile(fileData, fileId, userId)
 - Health checks for instance availability
 - Metrics and alerts for gradual degredation
 
-### 5) Scalability & Reliability
+## 5) Scalability & Reliability
 
 **Scaling plan**
 - Cloud-based block storage
@@ -136,7 +134,7 @@ updateFile(fileData, fileId, userId)
 - Metadata read latency: 99% of file metadata reads return in under 200 ms under normal load.
 - Data durability: 99.999% of stored blocks remain retrievable over a 1-year period with replication and checksum validation.
 
-### 6) Key Tradeoffs
+## 6) Key Tradeoffs
 - **Decision:** Cloud block storage instead of file storage
   - **Why:** Allows for updating file changes by chunks rather than storing an entire file for small changes
   - **Impact:** Better storage utilization
@@ -149,7 +147,7 @@ updateFile(fileData, fileId, userId)
   - **Why:** Returns unchanged files without wasting time and compute on block retrieval and assembly
   - **Impact:** Speeds up reads of unchanged files
 
-### 7) Validation
+## 7) Validation
 
 **Back-of-the-envelope math**
 - Total users: 500 million
@@ -170,7 +168,7 @@ updateFile(fileData, fileId, userId)
 - Average file upload speed of 20 MB/second
 - Average file download speed of 100 MB/second
 
-### 8) What I’d Improve Next
+## 8) What I’d Improve Next
 
 **Next iteration**
 - Permission-based access
